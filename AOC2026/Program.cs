@@ -12,17 +12,37 @@ for (var i = 1; i <= 12; ++i)
     if (type == null) continue;
     if (Activator.CreateInstance(type) is not Day day) continue;
 
-    stopwatch.Restart();
-    Console.WriteLine($"Day {day.DayNumber} Part 1: {day.Part1()}");
-    stopwatch.Stop();
-    totalMs += stopwatch.ElapsedMilliseconds;
-    Console.WriteLine($"{stopwatch.ElapsedMilliseconds}ms");
+    try
+    {
+        stopwatch.Restart();
+        Console.WriteLine($"Day {day.DayNumber} Part 1: {day.Part1()}");
+    }
+    catch (Exception e)
+    {
+        Console.WriteLine($"Day {day.DayNumber} Part 1: Exception thrown: {e}");
+    }
+    finally
+    {
+        stopwatch.Stop();
+        totalMs += stopwatch.ElapsedMilliseconds;
+        Console.WriteLine($"{stopwatch.ElapsedMilliseconds}ms");
+    }
 
-    stopwatch.Restart();
-    Console.WriteLine($"Day {day.DayNumber} Part 2: {day.Part2()}");
-    stopwatch.Stop();
-    totalMs += stopwatch.ElapsedMilliseconds;
-    Console.WriteLine($"{stopwatch.ElapsedMilliseconds}ms");
+    try
+    {
+        stopwatch.Restart();
+        Console.WriteLine($"Day {day.DayNumber} Part 2: {day.Part2()}");
+    }
+    catch (Exception e)
+    {
+        Console.WriteLine($"Day {day.DayNumber} Part 2: Exception thrown: {e}");
+    }
+    finally
+    {
+        stopwatch.Stop();
+        totalMs += stopwatch.ElapsedMilliseconds;
+        Console.WriteLine($"{stopwatch.ElapsedMilliseconds}ms");
+    }
 }
 
 Console.WriteLine($"Total time: {totalMs}ms");
